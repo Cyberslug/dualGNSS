@@ -77,8 +77,8 @@ void CasicParser::resetState()
 // ---------------------------------------------------------------------------
 
 /**
- * @brief Reads available bytes and advances the CASIC frame parser state machine.
- * @details Loops until no bytes are available or GPS_UPDATE_BUDGET_US has elapsed.
+ * @brief   Reads available bytes and advances the CASIC frame parser state machine.
+ * @details Grabs GPS_READ_CHUNK_LEN bytes and feeds this into the state machine
  *          The unsigned subtraction used for the time check handles the
  *          approximately 70-minute micros() roll-over correctly.
  *          Does nothing if m_serial is nullptr (begin() not yet called).
@@ -89,17 +89,10 @@ void CasicParser::update()
     return;
   }
 
-  const uint32_t startUs = micros();
-
-  while (m_serial->available() > 0) {
-    const uint8_t b = static_cast<uint8_t>(m_serial->read());
-    feedByte(b);
-
-    // Unsigned subtraction handles the ~70-minute micros() roll-over.
-    // Ask me how I know.
-    if ((micros() - startUs) >= GPS_UPDATE_BUDGET_US) {
-      break;
-    }
+  uint8_t bytes[GPS_READ_CHUNK_LEN];
+  const size_t count = m_serial->read(bytes, sizeof(bytes));
+  for (size_t i = 0U; i < count; i++) {
+    feedByte(bytes[i]);
   }
 }
 

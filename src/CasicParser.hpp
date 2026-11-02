@@ -59,9 +59,8 @@ public:
 
   /**
    * @brief Reads available bytes and advances the CASIC frame parser state machine.
-   * @details Stops when no bytes are available or the per-call time budget
-   *          (GPS_UPDATE_BUDGET_US) is exhausted.  Does nothing if begin() has
-   *          not yet been called.  Call every iteration of loop().
+   * @details Grabs GPS_READ_CHUNK_LEN bytes and feeds this into the state machine
+   *          Does nothing if begin() has not yet been called.  Call every iteration of loop().
    */
   void update();
 

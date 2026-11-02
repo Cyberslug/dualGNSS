@@ -31,9 +31,9 @@
 // Parser timing
 // ---------------------------------------------------------------------------
 
-// Maximum time (µs) that a parser's update() may spend reading bytes per
-// call.  Keeps the main loop responsive even at high message rates.
-static constexpr uint32_t GPS_UPDATE_BUDGET_US = 15U;
+// Maximum bytes a parser's update() reads per call. One locked read per call;
+// 64 bytes per 1 ms loop is well above the 11.5 bytes/ms of 115200 baud.
+static constexpr size_t GPS_READ_CHUNK_LEN = 64U;
 
 // ---------------------------------------------------------------------------
 // Shared buffer sizing
