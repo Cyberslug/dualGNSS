@@ -32,14 +32,9 @@
   },
   "examples": [
     {
-      "name": "UbxFullSetup",
-      "base": "examples/UbxFullSetup",
-      "files": ["UbxFullSetup.ino"]
-    },
-    {
-      "name": "CasicFullSetup",
-      "base": "examples/CasicFullSetup",
-      "files": ["CasicFullSetup.ino"]
+      "name": "UniversalFullSetup",
+      "base": "examples/UniversalFullSetup",
+      "files": ["UniversalFullSetup.ino"]
     }
   ]
 }

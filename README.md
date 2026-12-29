@@ -33,7 +33,6 @@ see the UniversalFullSetup.ino example
 | `UbxConstants.hpp` | All u-blox protocol constants |
 | `CasicConstants.hpp` | All CASIC protocol constants |
 | `GnssTypes.hpp` | `GnssData` and `CrsfGpsPayload` structs |
-| `GpsProvider.hpp` | `GpsProvider` enum — hardware generation selector for `UbxGNSS` |
 
 ---
 
@@ -120,7 +119,7 @@ before `begin()`.
 ```cpp
 #include "UbxGNSS.hpp"
 
-UbxGNSS gnss(GpsProvider::UBX_M7_M8);  // or UBX_M6_MINUS / UBX_M9_PLUS
+UbxGNSS gnss(UbxSeries::UBX_M7_M8);  // or UBX_M6_MINUS / UBX_M9_PLUS
 
 void setup() {
   Serial.begin(115200);
@@ -153,12 +152,12 @@ void loop() {
 
 ### u-blox — full mode, auto-detect generation
 
-Omit the constructor argument (or pass `GpsProvider::UNKNOWN`) and the
+Omit the constructor argument (or pass `UbxSeries::UNKNOWN`) and the
 library identifies the module via MON-VER.  Use this when the hardware
 generation is not known at compile time.
 
 ```cpp
-UbxGNSS gnss;  // equivalent to UbxGNSS gnss(GpsProvider::UNKNOWN)
+UbxGNSS gnss;  // equivalent to UbxGNSS gnss(UbxSeries::UNKNOWN)
 
 void setup() {
   if (!gnss.begin(Serial1, 11, 12)) { /* ... */ }
@@ -175,7 +174,7 @@ The library opens the serial port internally.  Do **not** call
 ```cpp
 #include "UbxGNSS.hpp"
 
-UbxGNSS gnss(GpsProvider::UBX_M7_M8);  // UNKNOWN is not valid here
+UbxGNSS gnss(UbxSeries::UBX_M7_M8);  // UNKNOWN is not valid here
 
 void setup() {
   gnss.beginPassive(Serial1, 11, 12);          // 115 200 baud (default)
@@ -236,7 +235,7 @@ void setup() {
 
 ```cpp
 // Constructor — declare the hardware generation, or omit for auto-detect.
-explicit UbxGNSS(GpsProvider generation = GpsProvider::UNKNOWN);
+explicit UbxGNSS(UbxSeries generation = UbxSeries::UNKNOWN);
 
 // Full mode — do NOT call serial.begin() before this.
 // If generation is UNKNOWN, the module is probed via MON-VER.
@@ -258,7 +257,7 @@ void getData(GnssData& dest) const;
 void getPayload(CrsfGpsPayload& dest) const;
 
 bool                   isConfigured()        const;
-GpsProvider            getDetectedProvider() const;  // resolved generation
+UbxSeries            getDetectedProvider() const;  // resolved generation
 const UbxConfigResult& ubxConfigResult()     const;
 ```
 
