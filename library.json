@@ -1,6 +1,6 @@
 {
   "name": "dualGNSS",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "description": "CASIC and u-blox M6-M10 GNSS library for ESP32 with auto-baud detection and CRSF payload output.",
   "keywords": [
     "gnss",
